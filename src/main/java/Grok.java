@@ -94,6 +94,7 @@ public class Grok
     public boolean isDormant()
     {
         // TODO: replace this line with your code.
+        return state == GrokState.DORMANT;
     }
 
     /*
@@ -103,6 +104,7 @@ public class Grok
     public boolean isWeakened()
     {
         // TODO: replace this line with your code.
+        return state == GrokState.WEAKENED;
     }
 
     /*
@@ -112,6 +114,7 @@ public class Grok
     public boolean isActive()
     {
         // TODO: replace this line with your code.
+        return state == GrokState.ACTIVE;
     }
 
     /*
@@ -121,6 +124,7 @@ public class Grok
     public boolean isDefeated()
     {
         // TODO: replace this line with your code.
+        return state == GrokState.DEFEATED;
     }
 
     // ---------------------------------------------------------------
@@ -146,6 +150,15 @@ public class Grok
     public void takePowerPill(PowerPill pill)
     {
         // TODO: replace this line with your code.
+        if (state == GrokState.DEFEATED) {
+            return;
+        }
+        setPowerLevel(this.powerLevel + pill.getPower());
+        if (powerLevel >= 20) {
+            state = GrokState.ACTIVE;
+        } else {
+            state = GrokState.WEAKENED;
+        }
     }
 
     /*
@@ -158,6 +171,19 @@ public class Grok
      */
     public void tookHit()
     {
-        // TODO: replace this line with your code.
+        if(state == GrokState.DEFEATED){
+            return;
+        }
+        setPowerLevel(powerLevel - 5);
+
+        if(state == GrokState.ACTIVE){
+            if(powerLevel < 20){
+                state = GrokState.WEAKENED;
+            }
+        }else if(state == GrokState.WEAKENED){
+            if(powerLevel <= 0){
+                state = GrokState.DEFEATED;
+            }
+        }
     }
 }
